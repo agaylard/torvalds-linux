@@ -277,5 +277,35 @@
 			resets = <&rstc RST_CARD_CTL0>;
 			status = "disabled";
 		};
+
+		thermal: thermal-sensor@280 {
+			compatible = "sunplus,sp7021-thermal";
+			reg = <0x280 0x80>;
+			nvmem-cells = <&therm_calib>;
+			nvmem-cell-names = "calibration";
+			#thermal-sensor-cells = <0>;
+		};
+	};
+
+	thermal-zones {
+		cpu-thermal {
+			polling-delay-passive = <0>;
+			polling-delay = <1000>;
+			thermal-sensors = <&thermal>;
+
+			trips {
+				cpu-hot {
+					temperature = <100000>;
+					hysteresis = <2000>;
+					type = "hot";
+				};
+
+				cpu-crit {
+					temperature = <110000>;
+					hysteresis = <0>;
+					type = "critical";
+				};
+			};
+		};
 	};
 };
