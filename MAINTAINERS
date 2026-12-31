@@ -27683,6 +27683,7 @@ M:	Andrew Gaylard <ag@ffroot.co.za>
 L:	linux-pm@vger.kernel.org
 S:	Maintained
 F:	Documentation/devicetree/bindings/thermal/sunplus,sp7021-thermal.yaml
+F:	drivers/thermal/sp7021_thermal.c
 
 SUNPLUS SPI CONTROLLER INTERFACE DRIVER
 M:	Li-hao Kuo <lhjeff911@gmail.com>

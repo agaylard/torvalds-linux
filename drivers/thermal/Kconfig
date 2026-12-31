@@ -510,6 +510,19 @@ config SPRD_THERMAL
 	  Support for the Spreadtrum thermal sensor driver in the Linux thermal
 	  framework.
 
+config SP7021_THERMAL
+	tristate "Sunplus SP7021 thermal sensor driver"
+	depends on SOC_SP7021 || COMPILE_TEST
+	depends on HAS_IOMEM
+	depends on NVMEM
+	depends on THERMAL_OF
+	help
+	  Enable the on-chip temperature sensor of the Sunplus SP7021 SoC.
+	  The per-chip calibration value is read from the OTP.
+
+	  This driver can also be built as a module. If so, the module will
+	  be called sp7021_thermal.
+
 config KHADAS_MCU_FAN_THERMAL
 	tristate "Khadas MCU controller FAN cooling support"
 	depends on OF
